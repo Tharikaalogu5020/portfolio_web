@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tharikaa L S | AI & Data Science | Backend Developer & UI/UX Designer</title>
+    <meta name="description"
+        content="Portfolio of Tharikaa L S – AI & Data Science Undergraduate, Backend Developer, and UI/UX Designer building intelligent, user-centric digital solutions." />
+    <meta name="keywords"
+        content="Tharikaa L S, Tharikaa Loganathan, AI, Data Science, Backend Developer, UI/UX Designer, Portfolio, React, Python, Machine Learning" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== CUSTOM CURSOR ===== -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ===== GLOBAL BACKGROUND LAYER ===== -->
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <div class="grid-mesh" aria-hidden="true"></div>
+    <div class="gradient-mesh" aria-hidden="true"></div>
+
+    <!-- ===== AURORA ORBS ===== -->
+    <div class="aurora-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+        <div class="orb orb-6"></div>
+    </div>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loader" class="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">TL</div>
+            <div class="loader-bar">
+                <div class="loader-fill"></div>
+            </div>
+            <p class="loader-text">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">Tharikaa<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#certifications" class="nav-link">Certs</a></li>
+                <li><a href="#achievements" class="nav-link">Awards</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="Tharikaa_L_S_Resume.pdf" download="Tharikaa_L_S_Resume.pdf" class="btn btn-secondary nav-resume-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Resume</span>
+                </a>
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle dark/light mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="hero">
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Available for Opportunities</span>
+            </div>
+            <h1 class="hero-name" id="heroName">THARIKAA <span class="hero-name-accent">L S</span></h1>
+            <div class="hero-role">
+                <span class="role-prefix">I'm a </span>
+                <span class="typed-text" id="typedText"></span>
+                <span class="cursor-blink">|</span>
+            </div>
+            <p class="hero-tagline">"Building intelligent and user-centric digital solutions"</p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary" id="viewProjectsBtn">
+                    <span>View Projects</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </a>
+                <a href="Tharikaa_L_S_Resume.pdf" download="Tharikaa_L_S_Resume.pdf" class="btn btn-secondary" id="downloadResumeBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Download Resume</span>
+                </a>
+                <a href="#contact" class="btn btn-outline" id="contactBtn">
+                    <span>Contact Me</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">4</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">8.67</span>
+                    <span class="stat-label">CGPA</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">2</span>
+                    <span class="stat-label">Internships</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Who I Am</span>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-avatar-wrap">
+                        <div class="about-avatar-ring"></div>
+                        <div class="about-avatar">
+                            <span class="avatar-initials">TL</span>
+                        </div>
+                        <div class="floating-badge badge-ai">AI</div>
+                        <div class="floating-badge badge-web">Web</div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <p class="about-intro">
+                        Hi! I'm <strong>Tharikaa L S</strong>, a passionate and motivated
+                        <strong>Artificial Intelligence &amp; Data Science undergraduate</strong> at Nandha Engineering College.
+                    </p>
+                    <p class="about-desc">
+                        I have hands-on experience in web development, UI/UX design, backend development, and API integration. With a strong foundation in building responsive web applications, optimizing user experience, and developing scalable backend systems, I am passionate about problem-solving, clean design, and creating user-centric digital solutions.
+                    </p>
+                    <p class="about-desc">
+                        I enjoy turning ideas into functional, user-friendly applications. From dynamic React front-ends to robust backend systems with Node.js and PHP/MySQL, I focus on writing clean code that solves real-world challenges.
+                    </p>
+                    <div class="about-tags">
+                        <span class="tag">⚛️ React Developer</span>
+                        <span class="tag">🖥️ Backend Developer</span>
+                        <span class="tag">🎨 UI/UX Designer</span>
+                        <span class="tag">🧠 AI &amp; Data Science</span>
+                        <span class="tag">🏆 Hackathon Competitor</span>
+                    </div>
+                    <div class="about-actions" style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="mailto:tharikaals2005@gmail.com" class="btn btn-primary">
+                            <span>Get In Touch</span>
+                        </a>
+                        <a href="Tharikaa_L_S_Resume.pdf" download="Tharikaa_L_S_Resume.pdf" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">What I Know</span>
+                <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+            </div>
+            <div class="skills-mosaic">
+
+                <!-- Row 1: Category Cards -->
+                <div class="skill-category reveal" style="--delay:0.05s">
+                    <div class="skill-cat-header">
+                        <span class="skill-cat-icon">💻</span>
+                        <span class="skill-cat-label">Languages</span>
+                    </div>
+                    <div class="skill-chips">
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                                alt="Java" width="28" height="28" />
+                            <span>Java</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                                alt="JavaScript" width="28" height="28" />
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                                alt="Python" width="28" height="28" />
+                            <span>Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal" style="--delay:0.1s">
+                    <div class="skill-cat-header">
+                        <span class="skill-cat-icon">🌐</span>
+                        <span class="skill-cat-label">Web Technologies</span>
+                    </div>
+                    <div class="skill-chips">
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                                alt="HTML5" width="28" height="28" />
+                            <span>HTML5</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                                alt="CSS3" width="28" height="28" />
+                            <span>CSS3</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                                alt="React" width="28" height="28" />
+                            <span>React.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal" style="--delay:0.15s">
+                    <div class="skill-cat-header">
+                        <span class="skill-cat-icon">⚙️</span>
+                        <span class="skill-cat-label">Backend</span>
+                    </div>
+                    <div class="skill-chips">
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                                alt="Node.js" width="28" height="28" />
+                            <span>Node.js</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP"
+                                width="28" height="28" />
+                            <span>PHP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal" style="--delay:0.2s">
+                    <div class="skill-cat-header">
+                        <span class="skill-cat-icon">🗄️</span>
+                        <span class="skill-cat-label">Databases</span>
+                    </div>
+                    <div class="skill-chips">
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                                alt="MySQL" width="28" height="28" />
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal" style="--delay:0.25s">
+                    <div class="skill-cat-header">
+                        <span class="skill-cat-icon">🔧</span>
+                        <span class="skill-cat-label">Tools & Platforms</span>
+                    </div>
+                    <div class="skill-chips">
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"
+                                width="28" height="28" />
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                                alt="GitHub" width="28" height="28" style="filter: invert(1) brightness(2);" />
+                            <span>GitHub</span>
+                        </div>
+                        <div class="skill-chip">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                                alt="VS Code" width="28" height="28" />
+                            <span>Visual Studio Code</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">What I've Built</span>
+                <h2 class="section-title">My Featured <span class="gradient-text">Projects</span></h2>
+            </div>
+            <div class="projects-grid">
+
+                <!-- Project 1: Placement Assistant -->
+                <div class="project-card reveal featured-card" style="--delay:0.1s">
+                    <div class="featured-label">⭐ Featured</div>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg class="proj-icon-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tharikaalogu5020/Placement-Assistant" target="_blank"
+                                rel="noopener noreferrer" class="project-link" title="View on GitHub"><svg width="18"
+                                    height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
+                                </svg></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Placement Assistant</h3>
+                    <p class="project-desc">An intelligent career guidance and resume support portal built on AI methodologies. Assists graduating students by recommending career paths, analyzing resume compatibility (ATS scoring), and pointing out critical skill gaps.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React.js</span>
+                        <span class="tech-tag">AI/ML</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
+                    <a href="https://github.com/Tharikaalogu5020/Placement-Assistant" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline project-btn">View on GitHub →</a>
+                </div>
+
+                <!-- Project 2: Symptom-Based Disease Diagnosis Web App -->
+                <div class="project-card reveal featured-card" style="--delay:0.2s">
+                    <div class="featured-label">⭐ Featured</div>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg class="proj-icon-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.586a2 2 0 0 1-.586 1.414l-5.69 5.69a4 4 0 0 0 5.66 5.66l10.51-10.51a4 4 0 0 0-5.66-5.66L12 8.344V2h-2z"/><path d="M8 2h8"/><path d="M6 13h12"/></svg>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tharikaalogu5020/Disease-Prediction-System" target="_blank"
+                                rel="noopener noreferrer" class="project-link" title="View on GitHub"><svg width="18"
+                                    height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
+                                </svg></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Symptom-Based Disease Diagnosis Web App</h3>
+                    <p class="project-desc">A robust machine learning classification application that identifies potential illnesses based on patient-entered symptoms. Deployed with a Flask backend to deliver rapid, accessible, and highly accurate diagnostics.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Machine Learning</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                    </div>
+                    <a href="https://github.com/Tharikaalogu5020/Disease-Prediction-System" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-outline project-btn">View on GitHub →</a>
+                </div>
+
+                <!-- Project 3: Health-Mate -->
+                <div class="project-card reveal" style="--delay:0.3s">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg class="proj-icon-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tharikaalogu5020/Health-Mate" target="_blank"
+                                rel="noopener noreferrer" class="project-link" title="View on GitHub"><svg width="18"
+                                    height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
+                                </svg></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Health-Mate</h3>
+                    <p class="project-desc">A comprehensive health web application built using React and dynamic API integrations. Facilitates real-time health data monitoring, tracking wellness metrics, and providing immediate diagnostic suggestions for users.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React.js</span>
+                        <span class="tech-tag">API Integration</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                    </div>
+                    <a href="https://github.com/Tharikaalogu5020/Health-Mate" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-outline project-btn">View on GitHub →</a>
+                </div>
+
+                <!-- Project 4: Emotion-Based Motivational Chatbot -->
+                <div class="project-card reveal" style="--delay:0.4s">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg class="proj-icon-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M9 13a5 5 0 0 0 6 0"/></svg>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tharikaalogu5020/AI-Chatbot" target="_blank"
+                                rel="noopener noreferrer" class="project-link" title="View on GitHub"><svg width="18"
+                                    height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
+                                </svg></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Emotion-Based Motivational Chatbot</h3>
+                    <p class="project-desc">An interactive AI chat system utilizing NLP to analyze textual expressions of emotion and respond with personalized motivational quotes and suggestions to boost the user's emotional well-being.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">AI</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                    <a href="https://github.com/Tharikaalogu5020/AI-Chatbot" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline project-btn">View on GitHub →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION SECTION ===== -->
+    <section id="education" class="section education">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Academic Journey</span>
+                <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
+            </div>
+            <div class="timeline">
+
+                <div class="timeline-item reveal" style="--delay:0.1s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023 – 2027</div>
+                        <div class="timeline-card">
+                            <div class="timeline-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg></div>
+                            <div class="timeline-info">
+                                <h3 class="timeline-title">B.Tech – Artificial Intelligence & Data Science</h3>
+                                <p class="timeline-institution">Nandha Engineering College, Erode</p>
+                                <div class="timeline-meta">
+                                    <span class="timeline-badge cgpa-badge">CGPA: 8.67 / 10</span>
+                                    <span class="timeline-badge">Pursuing</span>
+                                </div>
+                                <p class="timeline-desc">Specializing in machine learning, deep learning, data
+                                    analytics, backend systems, and intelligent solutions. Active participant in
+                                    co-curricular and technical events.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal" style="--delay:0.2s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">May 2023</div>
+                        <div class="timeline-card">
+                            <div class="timeline-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></div>
+                            <div class="timeline-info">
+                                <h3 class="timeline-title">Class (XII) - Higher Secondary School</h3>
+                                <p class="timeline-institution">Reliance Matric Hr. Sec. School</p>
+                                <div class="timeline-meta">
+                                    <span class="timeline-badge cgpa-badge">Score: 84%</span>
+                                    <span class="timeline-badge">Board of Education</span>
+                                </div>
+                                <p class="timeline-desc">Completed higher secondary education focusing on advanced science, physics, chemistry, mathematics, and computer applications.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS & INTERNSHIPS SECTION ===== -->
+    <section id="certifications" class="section certifications">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Experience & Learning</span>
+                <h2 class="section-title">Certifications & <span class="gradient-text">Internships</span></h2>
+            </div>
+
+            <h3 class="sub-section-title reveal" style="display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>Internships</span>
+            </h3>
+            <div class="cert-grid">
+                <div class="cert-card internship-card reveal" style="--delay:0.1s">
+                    <div class="cert-card-glow"></div>
+                    <div class="cert-info-full">
+                        <div class="internship-header">
+                            <div class="cert-icon">
+                                <svg class="cert-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><line x1="9" y1="12" x2="9" y2="12.01"/><line x1="15" y1="12" x2="15" y2="12.01"/><line x1="9" y1="8" x2="9" y2="8.01"/><line x1="15" y1="8" x2="15" y2="8.01"/></svg>
+                            </div>
+                            <div class="cert-info">
+                                <h4 class="cert-title">Mist Software Solutions Pvt. Ltd.</h4>
+                                <p class="cert-org">Backend Developer Intern</p>
+                                <span class="cert-date">July 2025</span>
+                            </div>
+                            <div class="cert-badge">Internship</div>
+                        </div>
+                        <p class="internship-desc">Gained hands-on experience in backend development using PHP and MySQL by designing secure server side functionalities and managing databases efficiently. Developed RESTful APIs to integrate frontend and backend systems, improving application performance, data flow, and overall system efficiency.</p>
+                    </div>
+                </div>
+                <div class="cert-card internship-card reveal" style="--delay:0.2s">
+                    <div class="cert-card-glow"></div>
+                    <div class="cert-info-full">
+                        <div class="internship-header">
+                            <div class="cert-icon">
+                                <svg class="cert-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.03753 19.179 5.09337 19.4443 4.99616 19.6791C4.70425 20.3831 4.54228 21.1539 4.54228 21.9619C4.54228 21.9829 4.5594 22 4.58043 22H12ZM9.5 9C9.5 9.82843 8.82843 10.5 8 10.5C7.17157 10.5 6.5 9.82843 6.5 9C6.5 8.17157 7.17157 7.5 8 7.5C8.82843 7.5 9.5 8.17157 9.5 9ZM12.5 6C12.5 6.82843 11.8284 7.5 11 7.5C10.1716 7.5 9.5 6.82843 9.5 6C9.5 5.17157 10.1716 4.5 11 4.5C11.8284 4.5 12.5 5.17157 12.5 6ZM16.5 8C16.5 8.82843 15.8284 9.5 15 9.5C14.1716 9.5 13.5 8.82843 13.5 8C13.5 7.17157 14.1716 6.5 15 6.5C15.8284 6.5 16.5 7.17157 16.5 8ZM18.5 12C18.5 12.8284 17.8284 13.5 17 13.5C16.1716 13.5 15.5 12.8284 15.5 12C15.5 11.1716 16.1716 10.5 17 10.5C17.8284 10.5 18.5 11.1716 18.5 12Z"/></svg>
+                            </div>
+                            <div class="cert-info">
+                                <h4 class="cert-title">ShenAi Private Software Solutions</h4>
+                                <p class="cert-org">UI/UX Design Intern</p>
+                                <span class="cert-date">Aug 2024</span>
+                            </div>
+                            <div class="cert-badge">Internship</div>
+                        </div>
+                        <p class="internship-desc">Gained practical experience in user research, wireframing, prototyping, usability testing, and visual design principles while contributing to real-world design tasks.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-section-title reveal" style="margin-top:3rem; display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>Certifications</span>
+            </h3>
+            <div class="cert-grid">
+                <div class="cert-card reveal" style="--delay:0.1s">
+                    <div class="cert-card-glow"></div>
+                    <div class="cert-icon">
+                        <svg class="cert-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <div class="cert-info">
+                        <h4 class="cert-title">Python programming</h4>
+                        <p class="cert-org">IIT Madras</p>
+                        <span class="cert-date">2024</span>
+                    </div>
+                    <div class="cert-badge cert-badge-green">Certificate</div>
+                </div>
+                <div class="cert-card reveal" style="--delay:0.2s">
+                    <div class="cert-card-glow"></div>
+                    <div class="cert-icon">
+                        <svg class="cert-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <div class="cert-info">
+                        <h4 class="cert-title">Java Certificate Course</h4>
+                        <p class="cert-org">IFC</p>
+                        <span class="cert-date">2024</span>
+                    </div>
+                    <div class="cert-badge cert-badge-green">Certificate</div>
+                </div>
+                <div class="cert-card reveal" style="--delay:0.3s">
+                    <div class="cert-card-glow"></div>
+                    <div class="cert-icon">
+                        <svg class="cert-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                    </div>
+                    <div class="cert-info">
+                        <h4 class="cert-title">Cloud Computing</h4>
+                        <p class="cert-org">NPTEL</p>
+                        <span class="cert-date">2024</span>
+                    </div>
+                    <div class="cert-badge cert-badge-green">Certificate</div>
+                </div>
+                <div class="cert-card reveal" style="--delay:0.4s">
+                    <div class="cert-card-glow"></div>
+                    <div class="cert-icon">
+                        <svg class="cert-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/><path d="M12 2a6 6 0 0 0-6 6v5a6 6 0 0 0 12 0V8a6 6 0 0 0-6-6z"/></svg>
+                    </div>
+                    <div class="cert-info">
+                        <h4 class="cert-title">Best Student - Co-Curricular</h4>
+                        <p class="cert-org">Activities (2025)</p>
+                        <span class="cert-date">2025</span>
+                    </div>
+                    <div class="cert-badge cert-badge-green">Award</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS SECTION ===== -->
+    <section id="achievements" class="section achievements">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Recognition</span>
+                <h2 class="section-title">My <span class="gradient-text">Achievements</span></h2>
+            </div>
+            <div class="achievements-grid">
+
+                <div class="achievement-card reveal" style="--delay:0.1s">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    </div>
+                    <h3 class="achievement-title">Paper Presentation – CIET</h3>
+                    <p class="achievement-desc">Presented a research paper at the Conference on Innovations in
+                        Engineering and Technology (CIET), showcasing work in AI-driven solutions.</p>
+                    <div class="achievement-tag">Research</div>
+                </div>
+
+                <div class="achievement-card reveal" style="--delay:0.2s">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    </div>
+                    <h3 class="achievement-title">Paper Presentation – Karpagam</h3>
+                    <p class="achievement-desc">Presented at Karpagam College's national-level technical symposium,
+                        demonstrating cutting-edge AI research and intelligent system design.</p>
+                    <div class="achievement-tag">Research</div>
+                </div>
+
+                <div class="achievement-card reveal" style="--delay:0.3s">
+                    <div class="achievement-glow star-glow"></div>
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/><path d="M12 2a6 6 0 0 0-6 6v5a6 6 0 0 0 12 0V8a6 6 0 0 0-6-6z"/></svg>
+                    </div>
+                    <h3 class="achievement-title">Best Student Award 2025</h3>
+                    <p class="achievement-desc">Honored with the Best Student award in 2025 for outstanding contributions to co-curricular activities, leadership, and academics.</p>
+                    <div class="achievement-tag achievement-tag-gold">Excellence</div>
+                </div>
+
+                <div class="achievement-card reveal" style="--delay:0.4s">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+                    </div>
+                    <h3 class="achievement-title">24-Hour Hackathon – KPR Institute</h3>
+                    <p class="achievement-desc">Participated in and successfully completed a 24-hour hackathon at KPR
+                        Institute of Engineering, building an innovative tech solution under intense time constraints.
+                    </p>
+                    <div class="achievement-tag">Hackathon</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Let's Connect</span>
+                <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+            </div>
+            <div class="contact-grid">
+
+                <div class="contact-info reveal">
+                    <p class="contact-intro">I'm always open to new opportunities, collaborations, and conversations
+                        about technology. Feel free to reach out!</p>
+                    <div class="contact-details">
+                        <a href="mailto:tharikaals2005@gmail.com" class="contact-detail-item" id="emailLink">
+                            <div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                            <div>
+                                <span class="contact-detail-label">Email</span>
+                                <span class="contact-detail-value">tharikaals2005@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="tel:+918778074218" class="contact-detail-item" id="phoneLink">
+                            <div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                            <div>
+                                <span class="contact-detail-label">Phone</span>
+                                <span class="contact-detail-value">+91 8778074218</span>
+                            </div>
+                        </a>
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                            <div>
+                                <span class="contact-detail-label">Location</span>
+                                <span class="contact-detail-value">Erode, Tamil Nadu, India</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/tharikaa-loganathan" target="_blank"
+                            rel="noopener noreferrer" class="social-link linkedin-link" id="linkedinBtn"
+                            title="LinkedIn">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="https://github.com/tharikaa-loganathan" target="_blank" rel="noopener noreferrer"
+                            class="social-link github-link" id="githubBtn" title="GitHub">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form reveal" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="formName">Your Name</label>
+                        <input type="text" id="formName" class="form-input" placeholder="John Doe" required />
+                        <span class="form-error" id="nameError">Please enter your name</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="formEmail">Email Address</label>
+                        <input type="email" id="formEmail" class="form-input" placeholder="john@example.com" required />
+                        <span class="form-error" id="emailError">Please enter a valid email</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="formSubject">Subject</label>
+                        <input type="text" id="formSubject" class="form-input" placeholder="Let's collaborate!"
+                            required />
+                        <span class="form-error" id="subjectError">Please enter a subject</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="formMessage">Message</label>
+                        <textarea id="formMessage" class="form-input form-textarea"
+                            placeholder="Tell me about your project..." rows="5" required></textarea>
+                        <span class="form-error" id="messageError">Please enter your message</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit" id="submitBtn">
+                        <span id="submitText">Send Message 🚀</span>
+                    </button>
+                    <div class="form-success" id="formSuccess">
+                        ✅ Message sent successfully! I'll get back to you soon.
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">Tharikaa<span>.</span></span>
+                    <p class="footer-tagline">Building intelligent & user-centric digital solutions</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Tharikaa L S. Crafted with ❤️ and lots of ☕</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
